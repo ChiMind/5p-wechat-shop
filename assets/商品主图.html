@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><script src="course.js"></script><style>@font-face{font-family:SHS;src:url("SourceHanSansCN-VF.otf");font-weight:250 900}@font-face{font-family:DY;src:url("douyuFont-2.otf")}body{font-family:SHS,sans-serif!important;overflow-wrap:anywhere}</style><title>商品主图</title><style>
+*{margin:0;box-sizing:border-box}main{position:relative;overflow:hidden;width:375px;height:375px;color:var(--x)}
+#bg{width:100%;position:absolute;inset:0}section{position:absolute;left:26px;top:38px}
+b{display:inline-block;font-size:14px;letter-spacing:.19em;background:white;border-radius:18px 18px 18px 0;padding:4px 12px}
+h1{font:400 36px/1.35 DY;white-space:nowrap;margin-top:12px;font-synthesis:none}
+aside{position:absolute;top:286px;left:26px;width:300px}strong{display:block;font-size:16px;color:white;padding:4px 9px;border-radius:6px;letter-spacing:.09em;background:linear-gradient(90deg,var(--x),transparent)}
+small{display:block;font-size:13px;font-weight:700;margin:4px}
+#person{position:absolute}main:has(aside:empty) section{top:95px}
+</style></head><body><main><img id="bg"><section><b></b><h1></h1></section><aside></aside></main>
+<script>
+const el=q=>document.querySelector(q),T=shop.teachers[0],C=shop.cover;
+el('main').style.setProperty('--x',ink);el('#bg').src='bg'+shop.c+'.png';
+el('b').textContent=shop.format;el('h1').innerHTML=words(shop.title).split('|').join('<br>');
+Object.assign(el('h1').style,{fontSize:C.size+'px',letterSpacing:C.spacing+'em'});
+if(T){
+ el('aside').innerHTML='<strong>导师　'+words(T.name)+'</strong><small>'+words(T.en)+'</small>';
+ if(T.img){const im=new Image();im.id='person';im.src=T.img;Object.assign(im.style,{left:C.left+'px',top:C.top+'px',height:C.height+'px'});el('main').appendChild(im)}
+}
+document.fonts.ready.then(()=>document.title='done')
+</script></body></html>

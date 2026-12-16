@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>导师介绍图 · 1:1 模板</title>
+<meta charset="utf-8"><script src="course.js"></script><style>@font-face{font-family:SHS;src:url("SourceHanSansCN-VF.otf");font-weight:250 900}@font-face{font-family:DY;src:url("douyuFont-2.otf")}body{font-family:SHS,sans-serif!important;overflow-wrap:anywhere}</style><style>
+:root{
+  --m:#E4F8F0; --m20:#E4F8F0; --m15:#EAFBF6; --m10:#F4FDFA;
+  --x:#13806A; --xd:#0F6152; --ink:#243B36; --ink2:#6B7A76; --xa:rgba(19,128,106,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:750px;background:#fff}
+body{font-family:"PingFang SC","Noto Sans SC","Source Han Sans CN","Microsoft YaHei",sans-serif;
+     -webkit-font-smoothing:antialiased;color:var(--ink)}
+.card{position:relative;width:750px;height:750px;overflow:hidden;
+  background:radial-gradient(120% 78% at 100% 0%,var(--m20) 0%,rgba(255,255,255,0) 62%),
+             linear-gradient(180deg,var(--m15) 0%,#FFFFFF 54%,var(--m10) 100%)}
+/* 封面与导师介绍图：右上角不放 Logo */
+/* 照片：主色块错位 + 圆角 10 / 64 */
+.ph-bg{position:absolute;left:60px;top:120px;width:300px;height:420px;border-radius:10px 64px;background:var(--k25,#F7D9C8)}
+.ph{position:absolute;left:44px;top:104px;width:300px;height:420px;border-radius:10px 64px;overflow:hidden;background:var(--m20)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ph .ini{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center}
+.ph .ini b{font-family:"Noto Serif SC",serif;font-weight:900;font-size:150px;line-height:1;color:var(--x);opacity:.28}
+.ph .ini span{font-size:16px;letter-spacing:.2em;color:var(--x);opacity:.55}
+/* 文字列 */
+.tx{position:absolute;left:384px;top:112px;width:322px}
+.name{font-family:SHS,"Noto Sans SC","Source Han Sans CN",sans-serif;font-weight:900;font-size:40px;line-height:1.25;
+      letter-spacing:.02em;color:var(--ink)}
+.en{margin-top:8px;font-size:21px;line-height:1.4;letter-spacing:.04em;color:var(--ink2)}
+.dv{width:46px;height:3px;border-radius:2px;background:var(--x);margin:18px 0 16px}
+.role{font-size:21px;line-height:1.55;font-weight:600;color:var(--x);letter-spacing:.02em}
+.bio{margin-top:14px;font-size:17.5px;line-height:29px;text-align:justify;letter-spacing:.01em;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:15px;line-height:1;padding:8px 12px;border-radius:10px 10px 10px 0;
+  background:var(--k25,#F7D9C8);color:var(--xd);letter-spacing:.02em}
+/* 底部一句 */
+.foot{position:absolute;left:44px;right:44px;bottom:48px;display:flex;align-items:center;gap:14px}
+.foot i{flex:none;width:26px;height:2px;background:var(--x);opacity:.7}
+.foot b{font-size:20px;line-height:1.4;font-weight:600;letter-spacing:.12em;color:var(--x)}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="ph-bg"></div>
+  <div class="ph" id="ph"></div>
+  <div class="tx">
+    <div class="name" id="name">姓名</div>
+    <div class="en" id="en">English Name</div>
+    <div class="dv"></div>
+    <div class="role" id="role">机构 · 头衔</div>
+    <p class="bio" id="bio">简介</p>
+    <div class="tags" id="tags"></div>
+  </div>
+  <div class="foot"><i></i><b id="foot">在课程中担任的角色</b></div>
+</div>
+
+<script>
+const DATA={c:shop.c,en:'',role:'',bio:'',tags:[],foot:'',img:'',...shop.teachers[Number(new URLSearchParams(location.search).get('i')||0)]};
+if(!DATA.name){document.body.textContent='本商品未配置导师，无需导师卡';document.title='skip';throw Error('无导师')}
+const PAL = {1:['#4F8CF7','#FFE08A','#2456C8'],2:['#4CCFB0','#FFC2A8','#13806A'],3:['#9D8CF5','#C8F08F','#5B45C9'],
+             4:['#FF8FA8','#8EDCF5','#C7365C'],5:['#FFA86B','#A9B8FF','#B4500F'],6:['#5CC8F0','#FFB3C7','#0E6F99'],
+             7:['#8CD47E','#D2B6F7','#357A29'],8:['#FFD15C','#9CCBFF','#8A5800']};
+const mix=(h,t,w='#FFFFFF')=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*t+parseInt(w.substr(i,2),16)*(1-t)).toString(16).padStart(2,'0')).join('');
+const q = new URLSearchParams();
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+(function(){
+  const d = Object.assign({}, DATA);
+  ["c","name","en","role","bio","tags","foot","img"].forEach(k=>{
+    if(!q.has(k)) return;
+    d[k] = k==="tags" ? q.get(k).split("|").filter(Boolean) : (k==="c" ? +q.get(k) : q.get(k));
+  });
+
+  const [M,K,X] = PAL[d.c] || PAL[2];
+  const r = document.documentElement.style;
+  Object.entries({
+    '--m': mix(M,.45), '--m20': mix(M,.28), '--m15': mix(M,.14), '--m10': mix(M,.07),
+    '--k25': mix(K,.30), '--x': X, '--xd': mix(X,.82,'#000000'),
+    '--xa': `rgba(${[1,3,5].map(i=>parseInt(X.substr(i,2),16)).join(',')},.35)`,
+    '--ink': mix(X,.42,'#1B1F24'), '--ink2': mix(X,.55,'#5C6B67')
+  }).forEach(([k,v])=>r.setProperty(k,v));
+
+  document.getElementById('name').textContent = d.name;
+  document.getElementById('en').textContent = d.en;
+  document.getElementById('role').innerHTML = d.role.split("\n").map(s=>esc(s)).join("<br>");
+  document.getElementById('bio').textContent = d.bio;
+  document.getElementById('foot').textContent = d.foot;
+
+  const tags = document.getElementById('tags');
+  (d.tags||[]).forEach(t=>{ const s=document.createElement('span'); s.textContent=t; tags.appendChild(s); });
+  if(!(d.tags||[]).length) tags.remove();
+
+  const ph = document.getElementById('ph');
+  d.img=d.portrait||d.img;
+  if (d.img) {
+    const im = document.createElement('img'); im.src = d.img; im.alt = d.name; ph.appendChild(im);
+  } else {
+    const box = document.createElement('div'); box.className = 'ini';
+    box.innerHTML = `<b>${esc(d.name.slice(0,1))}</b><span>照片待补</span>`;
+    ph.appendChild(box);
+  }
+
+  const fit = () => document.title = 'done';
+  Promise.all([document.fonts.ready, ...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(fit);
+})();
+</script>
+</body>
+</html>

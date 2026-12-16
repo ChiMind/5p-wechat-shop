@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>商品详情</title><script src="course.js"></script><style>
+@font-face{font-family:SHS;src:url("SourceHanSansCN-VF.otf");font-weight:250 900}
+@font-face{font-family:DY;src:url("douyuFont-2.otf")}
+*{margin:0;box-sizing:border-box}body{width:750px;color:#202537;font:400 25px/1.65 SHS;overflow-wrap:anywhere}
+header{padding:66px 52px 72px;color:var(--ink);background:var(--bg) center/cover}
+h1{font:400 61px/1.4 DY;letter-spacing:.08em;margin:30px 0}
+header b{background:#fff;padding:9px 20px;border-radius:24px 24px 24px 0;font-size:22px}
+header p{font-weight:600;max-width:600px}
+section{padding:32px 50px 18px}h2{font-size:34px;color:var(--ink);margin:0 0 20px;letter-spacing:.06em}
+h2:before{content:'';display:inline-block;width:13px;height:28px;background:var(--ink);border-radius:12px;margin-right:16px}
+article{background:color-mix(in srgb,var(--ink) 6%,white);padding:22px 28px;margin:13px 0;border-radius:20px}
+article b{display:block;color:var(--ink);font-size:26px;margin-bottom:6px}p+p{margin-top:10px}
+section:last-child{padding-bottom:56px}section:last-child p{font-size:22px}
+</style></head><body><main></main><script>
+const D=shop,w=words;
+document.body.style.setProperty('--ink',ink);document.body.style.setProperty('--bg','url("bg'+D.c+'.png")');
+const block=(title,body)=>'<section><h2>'+title+'</h2>'+body+'</section>';
+const para=t=>'<p>'+w(t)+'</p>',card=(n,txt)=>'<article><b>'+w(n)+'</b>'+txt+'</article>';
+document.querySelector('main').innerHTML='<header><b>'+w([D.format,...D.teachers.map(t=>t.name)].join(' · '))+'</b><h1>'+w(D.title).split('|').join('<br>')+'</h1>'+para(D.pitch)+'</header>'+
+(D.teachers.length?block('授课导师',D.teachers.map(t=>card(t.name,para(t.role)+para(t.bio))).join('')):'')+
+block('你将学到',D.gains.map((s,i)=>para('0'+(i+1)+'　'+s)).join(''))+
+block('课程大纲',para(D.structure)+D.rows.map(r=>card([r[0],r[1].replaceAll('|',''),r[2]].filter(Boolean).join(' · '),r[3].map((s,i)=>para((i+1)+'. '+s)).join(''))).join(''))+
+block('适合谁 · 怎么学',para(D.audience)+para(D.access))+
+block('报名说明',D.signup.map(para).join(''));
+const bg=new Image();bg.src='bg'+D.c+'.png';
+Promise.all([bg.decode(),document.fonts.ready]).then(()=>document.title='H='+Math.ceil(document.querySelector('main').getBoundingClientRect().height));
+</script></body></html>
